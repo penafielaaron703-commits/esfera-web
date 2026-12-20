@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ESFERA — Balones de Competición en Guayaquil y Samborondón</title>
+  <meta name="description" content="Tienda especializada en balones oficiales de fútbol, básquet y vóley en Guayaquil y Samborondón, Ecuador. Precisión de competición con entrega el mismo día.">
+  <meta name="theme-color" content="#0C0D0F">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none'%3E%3Crect width='28' height='28' rx='6' fill='%230C0D0F'/%3E%3Ccircle cx='14' cy='14' r='10' stroke='%23F4F1EA' stroke-width='1.8'/%3E%3Cpath d='M6 14H22' stroke='%23F4F1EA' stroke-width='1.5'/%3E%3Cpath d='M14 4C17.2 7.8 17.2 20.2 14 24' stroke='%23F4F1EA' stroke-width='1.5'/%3E%3Ccircle cx='20' cy='8' r='2.2' fill='%23E85D2A'/%3E%3C/svg%3E">
+
+  <!-- Tipografías editoriales -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,800&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Precarga de los tres balones editoriales -->
+  <link rel="preload" as="image" href="assets/balon-futbol.webp" type="image/webp">
+  <link rel="preload" as="image" href="assets/balon-basquet.webp" type="image/webp">
+  <link rel="preload" as="image" href="assets/balon-voley.webp" type="image/webp">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-sport="futbol">
+  <!-- Textura sutil de película fotográfica -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Navegación principal -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" id="nav-logo" aria-label="ESFERA — Inicio">
+        <svg class="brand-mark" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <circle cx="14" cy="14" r="12" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M5.5 14H22.5" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M14 2C18 6.5 18 21.5 14 26" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="21" cy="7" r="2.2" fill="#E85D2A"/>
+        </svg>
+        <span class="brand-text">ESFERA</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="#inicio" class="nav-link is-active" id="nav-inicio">Inicio</a></li>
+          <li><a href="#productos" class="nav-link" id="nav-productos">Productos</a></li>
+          <li><a href="#quienes-somos" class="nav-link" id="nav-quienes">Quiénes Somos</a></li>
+          <li><a href="#contactanos" class="nav-link" id="nav-contacto">Contáctanos</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-meta">
+        <span class="location-tag" aria-label="Ubicación: Guayaquil y Samborondón">GYE · SMB</span>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobile-drawer">
+          <span class="menu-line"></span>
+          <span class="menu-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menú móvil a pantalla completa -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <nav class="mobile-nav" aria-label="Navegación móvil">
+      <ul class="mobile-nav-list">
+        <li><a href="#inicio" class="mobile-nav-link is-active" data-close-drawer><span>01</span> Inicio</a></li>
+        <li><a href="#productos" class="mobile-nav-link" data-close-drawer><span>02</span> Productos</a></li>
+        <li><a href="#quienes-somos" class="mobile-nav-link" data-close-drawer><span>03</span> Quiénes Somos</a></li>
+        <li><a href="#contactanos" class="mobile-nav-link" data-close-drawer><span>04</span> Contáctanos</a></li>
+      </ul>
+      <div class="mobile-drawer-footer">
+        <p class="mono-label">Guayaquil · Samborondón, Ecuador</p>
+        <p class="mono-muted">02°10′S 79°55′O</p>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Sección Hero (Inicio) -->
+  <main>
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <!-- Luz ambiental dinámica por disciplina -->
+      <div class="hero-ambient" aria-hidden="true">
+        <div class="ambient-orb ambient-orb--primary" id="ambient-orb"></div>
+        <div class="ambient-orb ambient-orb--secondary"></div>
+      </div>
+
+      <!-- Tipografía monumental de fondo con parallax -->
+      <div class="hero-watermark-wrap" aria-hidden="true">
+        <span class="hero-watermark" id="hero-watermark">FÚTBOL</span>
+      </div>
+
+      <div class="container hero-grid">
+        <!-- Columna izquierda: Titular y narrativa -->
+        <div class="hero-copy">
+          <p class="hero-kicker" id="hero-kicker">
+            <span class="kicker-rule" aria-hidden="true"></span>
+            Guayaquil · Samborondón — EC
+          </p>
+
+          <h1 class="hero-title" id="hero-title">
+            <span class="title-line"><span class="title-inner">Domina</span></span>
+            <span class="title-line"><span class="title-inner">cada <em class="title-accent" id="title-accent">juego</em></span></span>
+          </h1>
+
+          <p class="hero-description" id="hero-description">
+            Balones oficiales de competición calibrados para césped, coliseo y arena. Tacto profesional con entrega el mismo día en Guayaquil y Samborondón.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#productos" class="btn-primary" id="hero-cta-primary">
+              <span>Ver colección</span>
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <path d="M3.75 9H14.25M14.25 9L9.75 4.5M14.25 9L9.75 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <button type="button" class="btn-ghost" id="hero-next-ball" aria-label="Cambiar a la siguiente disciplina">
+              <span>Siguiente balón</span>
+              <span class="btn-ghost-index" id="next-ball-label">02 / Básquet</span>
+            </button>
+          </div>
+
+          <!-- Selector editorial de disciplinas -->
+          <div class="discipline-switcher" role="tablist" aria-label="Seleccionar disciplina deportiva">
+            <button class="discipline-tab is-active" type="button" role="tab" aria-selected="true" data-sport="futbol" id="tab-futbol">
+              <span class="tab-num">01</span>
+              <span class="tab-name">Fútbol</span>
+            </button>
+            <button class="discipline-tab" type="button" role="tab" aria-selected="false" data-sport="basquet" id="tab-basquet">
+              <span class="tab-num">02</span>
+              <span class="tab-name">Básquet</span>
+            </button>
+            <button class="discipline-tab" type="button" role="tab" aria-selected="false" data-sport="voley" id="tab-voley">
+              <span class="tab-num">03</span>
+              <span class="tab-name">Vóley</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Columna derecha: Escenario interactivo 3D / Parallax -->
+        <div class="hero-visual">
+          <div class="ball-stage" id="ball-stage" role="region" aria-label="Exhibición interactiva 3D del balón seleccionado" tabindex="0">
+            <!-- Anillo orbital técnico sutil -->
+            <div class="stage-ring stage-ring--outer" aria-hidden="true"></div>
+            <div class="stage-ring stage-ring--inner" aria-hidden="true"></div>
+
+            <!-- Sombra dinámica proyectada -->
+            <div class="ball-shadow" id="ball-shadow" aria-hidden="true"></div>
+
+            <!-- Contenedor con perspectiva 3D y tilt -->
+            <div class="ball-rig" id="ball-rig">
+              <div class="ball-float" id="ball-float">
+                <div class="ball-stack">
+                  <img
+                    src="assets/balon-futbol.webp"
+                    alt="Balón profesional de fútbol termosellado en cuero microfibra con costuras cobrizas"
+                    class="ball-img is-active"
+                    data-sport="futbol"
+                    width="860"
+                    height="860"
+                    decoding="async"
+                    fetchpriority="high"
+                    draggable="false"
+                  >
+                  <img
+                    src="assets/balon-basquet.webp"
+                    alt="Balón oficial de básquet en cuero compuesto terracota con canales profundos"
+                    class="ball-img"
+                    data-sport="basquet"
+                    width="860"
+                    height="860"
+                    decoding="async"
+                    draggable="false"
+                  >
+                  <img
+                    src="assets/balon-voley.webp"
+                    alt="Balón de competición de vóley en paneles microperforados marfil, azul pizarra y ámbar"
+                    class="ball-img"
+                    data-sport="voley"
+                    width="860"
+                    height="860"
+                    decoding="async"
+                    draggable="false"
+                  >
+                  <!-- Destello especular reactivo al puntero -->
+                  <div class="ball-sheen" id="ball-sheen" aria-hidden="true"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Etiqueta sutil de interacción -->
+            <div class="stage-hint" id="stage-hint" aria-hidden="true">
+              <span class="hint-dot"></span>
+              <span>Mueve o desliza</span>
+            </div>
+          </div>
+
+          <!-- Ficha técnica editorial minimalista -->
+          <dl class="ball-specs" id="ball-specs" aria-live="polite">
+            <div class="spec-item">
+              <dt>Modelo</dt>
+              <dd id="spec-model">Pro Match V</dd>
+            </div>
+            <div class="spec-item">
+              <dt>Peso</dt>
+              <dd id="spec-weight">430 g</dd>
+            </div>
+            <div class="spec-item">
+              <dt>Presión</dt>
+              <dd id="spec-pressure">0.8 bar</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <!-- Banda inferior de cierre del Hero -->
+      <footer class="hero-footer">
+        <div class="container hero-footer-inner">
+          <div class="footer-coords">
+            <span class="mono-muted">02°10′S 79°55′O</span>
+            <span class="footer-sep" aria-hidden="true">/</span>
+            <span class="mono-label" id="spec-surface">Césped natural &amp; sintético</span>
+          </div>
+          <div class="footer-status">
+            <span class="mono-muted">Fase 01</span>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <span class="mono-label">Desliza o usa ← →</span>
+          </div>
+        </div>
+      </footer>
+    </section>
+
+    <!-- Sección Productos (Fase 2) -->
+    <section class="products-section" id="productos" aria-labelledby="products-title">
+      <div class="products-ambient" aria-hidden="true">
+        <div class="products-glow"></div>
+      </div>
+
+      <div class="container">
+        <header class="products-header">
+          <div class="products-heading-wrap">
+            <p class="section-kicker">
+              <span class="kicker-rule" aria-hidden="true"></span>
+              Catálogo oficial · 06 modelos
+            </p>
+            <h2 class="products-title" id="products-title">
+              Balones de <em class="title-accent">competición</em>
+            </h2>
+          </div>
+          <p class="products-intro">
+            Selección calibrada para fútbol, básquet, vóley y futsal. Elige un modelo para revisar especificaciones y pedir directo por WhatsApp.
+          </p>
+        </header>
+
+        <div class="products-grid" role="list">
+          <!-- 01: Fútbol -->
+          <article class="product-card" role="listitem">
+            <div class="product-media">
+              <div class="product-meta-top">
+                <span class="product-index">01</span>
+                <span class="product-tag">Fútbol</span>
+              </div>
+              <img
+                src="assets/prod-futbol-match.jpg"
+                alt="Balón de fútbol profesional Pro Match V con paneles blanco marfil, carbón y costuras cobrizas"
+                class="product-img"
+                width="860"
+                height="860"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="product-body">
+              <div class="product-info">
+                <h3 class="product-name">Pro Match V</h3>
+                <span class="product-price">$54.90</span>
+              </div>
+              <button type="button" class="product-cta" data-product-id="pro-match-v" aria-label="Ver detalles de Pro Match V">
+                <span>Ver detalles</span>
+                <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                  <path d="M3.75 9H14.25M14.25 9L9.75 4.5M14.25 9L9.75 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- 02: Básquet -->
+          <article class="product-card" role="listitem">
+            <div class="product-media">
+              <div class="product-meta-top">
+                <span class="product-index">02</span>
+                <span class="product-tag">Básquet</span>
+              </div>
+              <img
+                src="assets/prod-basquet-pro.jpg"
+                alt="Balón oficial de básquet Arena Pro VII en cuero compuesto terracota con canales negros profundos"
+                class="product-img"
+                width="860"
+                height="860"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="product-body">
+              <div class="product-info">
+                <h3 class="product-name">Arena Pro VII</h3>
+                <span class="product-price">$49.90</span>
+              </div>
+              <button type="button" class="product-cta" data-product-id="arena-pro-vii" aria-label="Ver detalles de Arena Pro VII">
+                <span>Ver detalles</span>
+                <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                  <path d="M3.75 9H14.25M14.25 9L9.75 4.5M14.25 9L9.75 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- 03: Vóley -->
+          <article class="product-card" role="listitem">
+            <div class="product-media">
+              <div class="product-meta-top">
+                <span class="product-index">03</span>
+                <span class="product-tag">Vóley</span>
+              </div>
+              <img
+                src="assets/balon-voley.webp"
+                alt="Balón de competencia de vóley Vóley Air Master en paneles marfil, azul pizarra y ámbar"
+                class="product-img product-img--cutout"
+                width="860"
+                height="860"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="product-body">
+              <div class="product-info">
+                <h3 class="product-name">Vóley Air Master</h3>
+                <span class="product-price">$44.90</span>
+              </div>
+              <button type="button" class="product-cta" data-product-id="voley-air-master" aria-label="Ver detalles de Vóley Air Master">
+                <span>Ver detalles</span>
+                <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                  <path d="M3.75 9H14.25M14.25 9L9.75 4.5M14.25 9L9.75 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- 04: Futsal -->
+          <article class="product-card" role="listitem">
+            <div class="product-media">
+              <div class="product-meta-top">
+                <span class="product-index">04</span>
+                <span class="product-tag">Futsal</span>
+              </div>
+              <img
+                src="assets/prod-futsal-urban.jpg"
+                alt="Balón de futsal Sala Urban IV mate en tonos grafito y marfil con líneas naranja cobrizo"
+                class="product-img"
+                width="860"
+                height="860"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="product-body">
+              <div class="product-info">
+                <h3 class="product-name">Sala Urban IV</h3>
+                <span class="product-price">$39.90</span>
+              </div>
+              <button type="button" class="product-cta" data-product-id="sala-urban-iv" aria-label="Ver detalles de Sala Urban IV">
+                <span>Ver detalles</span>
+                <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                  <path d="M3.75 9H14.25M14.25 9L9.75 4.5M14.25 9L9.75 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- 05: Fútbol -->
+          <article class="product-card" role="listitem">
+            <div class="product-media">
+              <div class="product-meta-top">
+                <span class="product-index">05</span>
+                <span class="product-tag">Fútbol</span>
+              </div>
+              <img
+                src="assets/balon-futbol.webp"
+                alt="Balón de fútbol Clásico Match V con diseño editorial en microfibra y detalles cobrizos"
+                class="product-img product-img--cutout"
+                width="860"
+                height="860"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="product-body">
+              <div class="product-info">
+                <h3 class="product-name">Clásico Match V</h3>
+                <span class="product-price">$48.00</span>
+              </div>
+              <button type="button" class="product-cta" data-product-id="clasico-match-v" aria-label="Ver detalles de Clásico Match V">
+                <span>Ver detalles</span>
+                <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                  <path d="M3.75 9H14.25M14.25 9L9.75 4.5M14.25 9L9.75 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- 06: Básquet -->
+          <article class="product-card" role="listitem">
+            <div class="product-media">
+              <div class="product-meta-top">
+                <span class="product-index">06</span>
+                <span class="product-tag">Básquet</span>
+              </div>
+              <img
+                src="assets/balon-basquet.webp"
+                alt="Balón de básquet Coliseo Tour VII en cuero compuesto terracota de competición"
+                class="product-img product-img--cutout"
+                width="860"
+                height="860"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <div class="product-body">
+              <div class="product-info">
+                <h3 class="product-name">Coliseo Tour VII</h3>
+                <span class="product-price">$56.00</span>
+              </div>
+              <button type="button" class="product-cta" data-product-id="coliseo-tour-vii" aria-label="Ver detalles de Coliseo Tour VII">
+                <span>Ver detalles</span>
+                <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                  <path d="M3.75 9H14.25M14.25 9L9.75 4.5M14.25 9L9.75 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <footer class="products-footnote">
+          <div class="footer-coords">
+            <span class="mono-muted">Precios en USD</span>
+            <span class="footer-sep" aria-hidden="true">/</span>
+            <span class="mono-label">Entrega el mismo día en Guayaquil y Samborondón</span>
+          </div>
+          <div class="footer-status">
+            <span class="mono-muted">Fase 02</span>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <span class="mono-label">Catálogo de productos</span>
+          </div>
+        </footer>
+      </div>
+    </section>
+
+    <!-- Sección Quiénes Somos (Fase 3) -->
+    <section class="about-section" id="quienes-somos" aria-labelledby="about-title">
+      <div class="section-ambient" aria-hidden="true">
+        <div class="about-glow"></div>
+      </div>
+
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-heading-wrap">
+            <p class="section-kicker">
+              <span class="kicker-rule" aria-hidden="true"></span>
+              03 · Quiénes Somos
+            </p>
+            <h2 class="section-title" id="about-title">
+              Hechos para <em class="title-accent">durar</em>
+            </h2>
+          </div>
+
+          <div class="about-content">
+            <p class="about-lead">
+              Somos una empresa emergente de balones deportivos enfocada en calidad, durabilidad y diseño. Creamos equipamiento pensado para quienes exigen buen tacto, resistencia real y una estética limpia en cada partido.
+            </p>
+
+            <ul class="about-pillars" aria-label="Pilares de ESFERA">
+              <li class="pillar-item">
+                <span class="pillar-index">01</span>
+                <h3 class="pillar-title">Calidad</h3>
+                <p class="pillar-text">Materiales seleccionados y calibración precisa para un desempeño consistente.</p>
+              </li>
+              <li class="pillar-item">
+                <span class="pillar-index">02</span>
+                <h3 class="pillar-title">Durabilidad</h3>
+                <p class="pillar-text">Construcción preparada para entrenamientos intensos en distintas superficies.</p>
+              </li>
+              <li class="pillar-item">
+                <span class="pillar-index">03</span>
+                <h3 class="pillar-title">Diseño</h3>
+                <p class="pillar-text">Líneas sobrias y acabados cuidados que destacan dentro y fuera de la cancha.</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <footer class="section-footnote">
+          <div class="footer-coords">
+            <span class="mono-muted">ESFERA</span>
+            <span class="footer-sep" aria-hidden="true">/</span>
+            <span class="mono-label">Calidad · Durabilidad · Diseño</span>
+          </div>
+          <div class="footer-status">
+            <span class="mono-muted">Fase 03</span>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <span class="mono-label">Quiénes Somos</span>
+          </div>
+        </footer>
+      </div>
+    </section>
+
+    <!-- Sección Contáctanos (Fase 3) -->
+    <section class="contact-section" id="contactanos" aria-labelledby="contact-title">
+      <div class="section-ambient" aria-hidden="true">
+        <div class="contact-glow"></div>
+      </div>
+
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-info">
+            <p class="section-kicker">
+              <span class="kicker-rule" aria-hidden="true"></span>
+              04 · Contáctanos
+            </p>
+            <h2 class="section-title" id="contact-title">
+              Hablemos de tu <em class="title-accent">juego</em>
+            </h2>
+            <p class="contact-intro">
+              ¿Consultas sobre modelos, disponibilidad o pedidos? Escríbenos por WhatsApp o déjanos tu mensaje en el formulario.
+            </p>
+
+            <dl class="contact-details">
+              <div class="contact-detail-item">
+                <dt>Teléfono / WhatsApp</dt>
+                <dd>
+                  <a
+                    href="https://wa.me/593982692011"
+                    class="contact-whatsapp-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Escribir por WhatsApp al +593 982692011"
+                  >
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42Zm-8.46 18.3h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.75.98 1-3.66-.23-.37a9.86 9.86 0 0 1-1.52-5.24c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.45-4.44 9.87-9.9 9.87Zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z" fill="currentColor"/>
+                    </svg>
+                    <span>+593 982692011</span>
+                  </a>
+                </dd>
+              </div>
+              <div class="contact-detail-item">
+                <dt>Ubicación</dt>
+                <dd>Ecuador, Guayaquil, Samborondón</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="contact-form-card">
+            <form class="contact-form" id="contact-form" novalidate>
+              <div class="form-field">
+                <label for="contact-name" class="form-label">Nombre</label>
+                <input
+                  type="text"
+                  id="contact-name"
+                  name="nombre"
+                  class="form-input"
+                  placeholder="Tu nombre"
+                  autocomplete="name"
+                  required
+                >
+              </div>
+
+              <div class="form-field">
+                <label for="contact-email" class="form-label">Correo</label>
+                <input
+                  type="email"
+                  id="contact-email"
+                  name="correo"
+                  class="form-input"
+                  placeholder="tu@correo.com"
+                  autocomplete="email"
+                  required
+                >
+              </div>
+
+              <div class="form-field">
+                <label for="contact-message" class="form-label">Mensaje</label>
+                <textarea
+                  id="contact-message"
+                  name="mensaje"
+                  class="form-input form-textarea"
+                  rows="4"
+                  placeholder="Escribe tu consulta..."
+                  required
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn-primary contact-submit">
+                <span>Enviar consulta</span>
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                  <path d="M3.75 9H14.25M14.25 9L9.75 4.5M14.25 9L9.75 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+
+              <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
+            </form>
+          </div>
+        </div>
+
+        <footer class="section-footnote">
+          <div class="footer-coords">
+            <span class="mono-muted">02°10′S 79°55′O</span>
+            <span class="footer-sep" aria-hidden="true">/</span>
+            <span class="mono-label">Ecuador, Guayaquil, Samborondón</span>
+          </div>
+          <div class="footer-status">
+            <span class="mono-muted">Fase 03</span>
+            <span class="footer-sep" aria-hidden="true">·</span>
+            <span class="mono-label">ESFERA</span>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal de detalles del producto -->
+  <div class="product-modal" id="product-modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-description">
+      <button type="button" class="modal-close" id="modal-close" data-close-modal aria-label="Cerrar detalles del producto">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <div class="modal-media">
+        <img src="" alt="" class="modal-img" id="modal-img">
+      </div>
+
+      <div class="modal-content">
+        <p class="modal-kicker">
+          <span class="kicker-rule" aria-hidden="true"></span>
+          <span id="modal-index">01</span>
+          <span aria-hidden="true">·</span>
+          <span id="modal-discipline">Fútbol</span>
+        </p>
+
+        <div class="modal-head">
+          <h3 class="modal-title" id="modal-title">Pro Match V</h3>
+          <span class="modal-price" id="modal-price">$54.90</span>
+        </div>
+
+        <p class="modal-description" id="modal-description"></p>
+
+        <dl class="modal-specs">
+          <div class="modal-spec-item modal-spec-item--full">
+            <dt>Material</dt>
+            <dd id="modal-material"></dd>
+          </div>
+          <div class="modal-spec-item">
+            <dt>Tamaño / Peso</dt>
+            <dd id="modal-size-weight"></dd>
+          </div>
+          <div class="modal-spec-item">
+            <dt>Presión</dt>
+            <dd id="modal-pressure"></dd>
+          </div>
+          <div class="modal-spec-item modal-spec-item--full">
+            <dt>Superficie recomendada</dt>
+            <dd id="modal-surface"></dd>
+          </div>
+        </dl>
+
+        <div class="modal-actions">
+          <a
+            href="https://wa.me/593982692011"
+            class="btn-whatsapp"
+            id="modal-whatsapp"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42Zm-8.46 18.3h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.75.98 1-3.66-.23-.37a9.86 9.86 0 0 1-1.52-5.24c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.45-4.44 9.87-9.9 9.87Zm5.43-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z" fill="currentColor"/>
+            </svg>
+            <span>Pedir por WhatsApp</span>
+          </a>
+          <p class="modal-whatsapp-note">+593 982 692 011 · Atención inmediata</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notificación discreta para anclas aún no construidas -->
+  <div class="phase-toast" id="phase-toast" role="status" aria-live="polite" aria-hidden="true">
+    <span class="toast-accent" aria-hidden="true"></span>
+    <span id="phase-toast-text">Sección disponible en la siguiente fase.</span>
+  </div>
+
+  <script src="main.js" defer></script>
+  <script src="productos.js" defer></script>
+  <script src="contacto.js" defer></script>
+</body>
+</html>
